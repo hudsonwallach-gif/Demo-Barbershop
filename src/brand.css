@@ -1,0 +1,125 @@
+/* ── Typography utilities ── */
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.eyebrow--display {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: var(--leading-tight);
+}
+
+.eyebrow--muted {
+  color: rgba(245, 240, 232, 0.35);
+}
+
+/* ── Button system ── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.95rem 2.1rem;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background var(--duration-slow) var(--ease-luxe),
+    color var(--duration-slow) var(--ease-luxe),
+    border-color var(--duration-slow) var(--ease-luxe),
+    box-shadow var(--duration-slow) var(--ease-luxe);
+}
+
+.btn--sm {
+  padding: 0.7rem 1.4rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+}
+
+.btn--primary {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.btn--primary:hover {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.btn--gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.btn--gold:hover {
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+}
+
+.btn--outline:hover {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.btn--text {
+  padding: 0;
+  background: none;
+  color: var(--color-ink-soft);
+  border-bottom: 1px solid var(--color-cream-dark);
+  border-radius: 0;
+  letter-spacing: var(--tracking-wide);
+}
+
+.btn--text:hover {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* ── Photo treatment — unified warm editorial grade ── */
+
+.brand-photo {
+  filter: saturate(0.88) contrast(1.06) brightness(0.96);
+}
+
+.img-zoom .brand-photo,
+.service-panel__visual .brand-photo,
+.style-wall__frame .brand-photo {
+  object-position: center 20%;
+}

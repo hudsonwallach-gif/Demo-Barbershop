@@ -1,0 +1,44 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--duration-luxe) var(--ease-luxe),
+    transform var(--duration-luxe) var(--ease-luxe);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-luxe) var(--ease-luxe);
+}
+
+.img-zoom:hover img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .img-zoom img {
+    transition: none;
+  }
+
+  .img-zoom:hover img {
+    transform: none;
+  }
+}

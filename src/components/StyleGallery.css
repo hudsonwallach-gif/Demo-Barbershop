@@ -1,0 +1,136 @@
+.style-wall {
+  padding: var(--section-y) var(--gutter);
+  background: var(--color-ink);
+  overflow: hidden;
+}
+
+.style-wall__header {
+  max-width: var(--page-wide);
+  margin: 0 auto var(--space-lg);
+}
+
+.style-wall__masonry {
+  max-width: var(--page-wide);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 72px;
+  column-gap: clamp(10px, 1.4vw, 22px);
+  row-gap: clamp(14px, 2vw, 28px);
+}
+
+.style-wall__tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+.style-wall__tile--offset-sm  { margin-top: 1.5rem; }
+.style-wall__tile--offset-md  { margin-top: 3rem; }
+.style-wall__tile--offset-lg  { margin-top: 4.5rem; }
+
+.style-wall__tile--compact {
+  grid-column: span 3;
+  grid-row: span 3;
+}
+
+.style-wall__tile--standard {
+  grid-column: span 3;
+  grid-row: span 4;
+}
+
+.style-wall__tile--tall {
+  grid-column: span 3;
+  grid-row: span 6;
+}
+
+.style-wall__tile--wide {
+  grid-column: span 4;
+  grid-row: span 4;
+}
+
+.style-wall__tile--hero {
+  grid-column: span 5;
+  grid-row: span 6;
+}
+
+.style-wall__frame {
+  width: 100%;
+  height: 100%;
+}
+
+.style-wall__label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 0.85rem 0.85rem;
+  background: linear-gradient(to top, rgba(10, 8, 6, 0.75) 0%, transparent 100%);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 0.7;
+  transition: opacity var(--duration-slow) var(--ease-luxe);
+}
+
+.style-wall__tile:hover .style-wall__label {
+  opacity: 1;
+}
+
+@media (max-width: 1100px) {
+  .style-wall__masonry {
+    grid-template-columns: repeat(8, 1fr);
+    grid-auto-rows: 64px;
+  }
+
+  .style-wall__tile--compact  { grid-column: span 2; grid-row: span 3; }
+  .style-wall__tile--standard { grid-column: span 2; grid-row: span 4; }
+  .style-wall__tile--tall     { grid-column: span 2; grid-row: span 5; }
+  .style-wall__tile--wide     { grid-column: span 4; grid-row: span 4; }
+  .style-wall__tile--hero     { grid-column: span 4; grid-row: span 5; }
+
+  .style-wall__tile--offset-lg { margin-top: 2.5rem; }
+  .style-wall__tile--offset-md { margin-top: 1.5rem; }
+}
+
+@media (max-width: 640px) {
+  .style-wall {
+    padding: var(--space-xl) var(--gutter);
+  }
+
+  .style-wall__masonry {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 56px;
+    column-gap: 10px;
+    row-gap: 16px;
+  }
+
+  .style-wall__tile--compact,
+  .style-wall__tile--standard {
+    grid-column: span 1;
+    grid-row: span 4;
+  }
+
+  .style-wall__tile--tall {
+    grid-column: span 1;
+    grid-row: span 6;
+  }
+
+  .style-wall__tile--wide,
+  .style-wall__tile--hero {
+    grid-column: span 2;
+    grid-row: span 5;
+  }
+
+  .style-wall__tile--offset-sm,
+  .style-wall__tile--offset-md,
+  .style-wall__tile--offset-lg {
+    margin-top: 0;
+  }
+
+  .style-wall__tile:nth-child(even) {
+    margin-top: 1.25rem;
+  }
+}
